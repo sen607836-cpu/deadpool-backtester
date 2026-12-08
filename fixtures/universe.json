@@ -1,0 +1,110 @@
+{
+ "asOf": 1780099200,
+ "source": "fixture generator (scripts/gen-fixtures.ts)",
+ "pools": [
+  {
+   "address": "BCpeRPXYYYfCTPCoZvd5CDTHQjjC8gBkCo2ZSPG19FKa",
+   "name": "STEADY/SOL",
+   "dex": "orca",
+   "baseMint": "HaSUrxg3AG88GLEAAjYXba4BGqEHXcbkr9seKPnqyeaV",
+   "quoteMint": "So11111111111111111111111111111111111111112",
+   "createdAt": 1764547200,
+   "feeTier": 0.0025,
+   "alive": true
+  },
+  {
+   "address": "qPsqd2snKhDLa4WJ66AAPWPy4sSDJcrgCAGUgSh1QcuG",
+   "name": "GROW/SOL",
+   "dex": "raydium",
+   "baseMint": "t323d4TjciTxD1bmZFTLmKg8Rz7iBKJi76P9tZoLfCs4",
+   "quoteMint": "So11111111111111111111111111111111111111112",
+   "createdAt": 1764547200,
+   "feeTier": 0.0025,
+   "alive": true
+  },
+  {
+   "address": "hxXj9VdaJZtr3gADXb8CNAbYw8pSHCgcAgy2pZHWf1Tt",
+   "name": "MOONX/SOL",
+   "dex": "pumpfun",
+   "baseMint": "ma3LJdzGNhKdqvh8qqGnPUCRCqhQVgJdF7gULEvWQ1pf",
+   "quoteMint": "So11111111111111111111111111111111111111112",
+   "createdAt": 1764547200,
+   "feeTier": 0.01,
+   "alive": false,
+   "deathAt": 1771372800
+  },
+  {
+   "address": "8UvDvvJrkxzDsuFrXdmZ63hjAnBpLjgzDScbqaUJarBm",
+   "name": "FADE/SOL",
+   "dex": "meteora",
+   "baseMint": "9PoaCUwYZ7ZZ8p4BQAMMkP45U4Ldxh3gfq6NpMGxf7iL",
+   "quoteMint": "So11111111111111111111111111111111111111112",
+   "createdAt": 1764547200,
+   "feeTier": 0.003,
+   "alive": false,
+   "deathAt": 1774569600
+  },
+  {
+   "address": "zMZLZV6Jxf7gQi1JfWh3Ujanwo3TCN63tvqDrZ1dKzmm",
+   "name": "SAFEMOON2/SOL",
+   "dex": "raydium",
+   "baseMint": "xTwqEzDDuAGbfPffdRKp8PnFekYAh8fZCwPF9LzuMu3M",
+   "quoteMint": "So11111111111111111111111111111111111111112",
+   "createdAt": 1764547200,
+   "feeTier": 0.0025,
+   "alive": false,
+   "deathAt": 1765929600
+  },
+  {
+   "address": "RLjAshcrYXBenUvNnTZMdGCGoL88icsJABQSwtZuMZjp",
+   "name": "WILD/SOL",
+   "dex": "orca",
+   "baseMint": "hmvGSovzn3ZvZ4VdAtkbtWNvaYDU84LJ4LcqvqkLDdLK",
+   "quoteMint": "So11111111111111111111111111111111111111112",
+   "createdAt": 1764547200,
+   "feeTier": 0.0025,
+   "alive": true
+  },
+  {
+   "address": "kYqTpqPnM3vupvu4Qz17hjfKTPirrdQTAucaJamm84kW",
+   "name": "STBLX/SOL",
+   "dex": "meteora",
+   "baseMint": "68EU9dUUiYXVeuGL3FxkFwfhMVwA2kiRAQeBjdcQ234J",
+   "quoteMint": "So11111111111111111111111111111111111111112",
+   "createdAt": 1764547200,
+   "feeTier": 0.001,
+   "alive": true
+  },
+  {
+   "address": "tS5mLX7MegGGvPvaC2Gag43cCCqSgDHBKmaD9K53cjuM",
+   "name": "LATE/SOL",
+   "dex": "raydium",
+   "baseMint": "XRCBNiFQyEtZrv4PLCQ4JDEgzCzV78yj1hX2NPdmmLX9",
+   "quoteMint": "So11111111111111111111111111111111111111112",
+   "createdAt": 1764547200,
+   "feeTier": 0.0025,
+   "alive": true
+  },
+  {
+   "address": "C9CqBVKoKQXUM4awVwLwmJDtBhsWrFfCRJBsyxRxWs1E",
+   "name": "YOLO/SOL",
+   "dex": "pumpfun",
+   "baseMint": "ooP5Rf6xJnc5LbyUovVfHSyc2j3bv2gmG1qKMwTyi5hp",
+   "quoteMint": "So11111111111111111111111111111111111111112",
+   "createdAt": 1773187200,
+   "feeTier": 0.01,
+   "alive": false,
+   "deathAt": 1775952000
+  },
+  {
+   "address": "aAkvejsSjrHVKYBKUsweZfLRiSSR7q6ZkrZsLLmqTyK8",
+   "name": "BLUE/SOL",
+   "dex": "orca",
+   "baseMint": "wv9fWT22oq6fzDHYudVd1JyLvLyNfnnka1HFVQk4mSXS",
+   "quoteMint": "So11111111111111111111111111111111111111112",
+   "createdAt": 1764547200,
+   "feeTier": 0.001,
+   "alive": true
+  }
+ ]
+}

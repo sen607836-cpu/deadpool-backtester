@@ -1,0 +1,22 @@
+{
+  "name": "deadpool",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DeadPool — the survivorship-bias-free Solana DEX backtester + paper-trading agent (Superteam Long Tail hackathon, Trading track)",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "demo": "node src/cli.ts demo",
+    "universe": "node src/cli.ts universe",
+    "backtest": "node src/cli.ts backtest",
+    "bias": "node src/cli.ts bias",
+    "risk": "node src/cli.ts risk",
+    "agent:once": "node src/cli.ts agent --once",
+    "agent:loop": "node src/cli.ts agent --loop",
+    "verify": "node src/cli.ts verify",
+    "report": "node src/cli.ts report",
+    "screenshots": "node src/cli.ts report --json && python3 scripts/render-screenshots.py",
+    "gen-fixtures": "node scripts/gen-fixtures.ts",
+    "test": "node --test test/*.test.ts"
+  }
+}

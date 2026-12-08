@@ -1,0 +1,11 @@
+{
+ "warning": "SYNTHETIC fixture data generated locally (seeded PRNG) for offline development and judge runs. It is NOT real CoinGecko data. Live mode (COINGECKO_MODE=live) replaces it with real CoinGecko Analyst API data.",
+ "generatedBy": "scripts/gen-fixtures.ts",
+ "seedBase": 1337,
+ "pools": 10,
+ "days": 180,
+ "windowStart": "2025-12-01T00:00:00.000Z",
+ "windowEnd": "2026-05-30T00:00:00.000Z",
+ "alive": 6,
+ "dead": 4
+}
