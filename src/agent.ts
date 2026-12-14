@@ -274,18 +274,27 @@ export async function runHourlyLoop(args: {
   let appended = 0;
   let skipped = 0;
   while (args.maxSteps === undefined || stepsRun < args.maxSteps) {
-    const state = loadPaperState(args.statePath, DEFAULT_BACKTEST.startCash);
-    const draft: PaperState = JSON.parse(JSON.stringify(state)) as PaperState;
-    const step = await runPaperStep(args.ds, args.snapshot, draft, DEFAULT_STRATEGY, DEFAULT_BACKTEST.startCash, args.mode);
-    const res = appendIfNew(args.logPath, step.entries, step.now);
-    if (res.appended) {
-      savePaperState(args.statePath, draft);
-      appended += 1;
-    } else {
-      skipped += 1; // draft discarded: no state change without a logged decision
+    try {
+      const state = loadPaperState(args.statePath, DEFAULT_BACKTEST.startCash);
+      const draft: PaperState = JSON.parse(JSON.stringify(state)) as PaperState;
+      const step = await runPaperStep(args.ds, args.snapshot, draft, DEFAULT_STRATEGY, DEFAULT_BACKTEST.startCash, args.mode);
+      const res = appendIfNew(args.logPath, step.entries, step.now);
+      if (res.appended) {
+        savePaperState(args.statePath, draft);
+        appended += 1;
+      } else {
+        skipped += 1; // draft discarded: no state change without a logged decision
+      }
+      stepsRun += 1;
+      args.onTick?.({ step: stepsRun, appended: res.appended, reason: res.reason, equity: step.equity, now: step.now });
+    } catch (err) {
+      // A transient API failure (timeout, 5xx) must not kill the loop:
+      // skip this tick, keep state untouched, retry next interval.
+      stepsRun += 1;
+      skipped += 1;
+      const msg = err instanceof Error ? err.message : String(err);
+      args.onTick?.({ step: stepsRun, appended: false, reason: `step failed, will retry next interval: ${msg}`, equity: 0, now: 0 });
     }
-    stepsRun += 1;
-    args.onTick?.({ step: stepsRun, appended: res.appended, reason: res.reason, equity: step.equity, now: step.now });
     if (args.maxSteps !== undefined && stepsRun >= args.maxSteps) break;
     await sleep(args.intervalMs);
   }

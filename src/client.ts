@@ -70,7 +70,7 @@ export class CoinGeckoClient {
       they are isolated here so they can be adjusted in one place when the
       Analyst key lands and responses can be inspected. */
   async megafilterPools(params: Record<string, string | number | undefined>): Promise<any> {
-    return this.getJson('/onchain/pools/megafilter', { network: 'solana', ...params });
+    return this.getJson('/onchain/pools/megafilter', { networks: 'solana', ...params });
   }
 
   /** Pool OHLCV (GeckoTerminal-style path under the Pro base URL). */

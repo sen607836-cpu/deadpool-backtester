@@ -16,7 +16,9 @@ export interface UniverseFilter {
 }
 
 export const DEFAULT_FILTER: UniverseFilter = {
-  dexAllowlist: ['raydium', 'orca', 'meteora', 'pumpfun'],
+  // Prefix-matched: live CoinGecko dex ids carry suffixes (raydium-clmm,
+  // meteora-damm-v2, pump-fun, pumpswap); fixtures use the plain names.
+  dexAllowlist: ['raydium', 'orca', 'meteora', 'pump'],
   cap: 600,
 };
 
@@ -25,7 +27,9 @@ const DAY = 86_400;
 export async function buildUniverse(ds: DataSource, filter: UniverseFilter = DEFAULT_FILTER): Promise<UniverseSnapshot> {
   let pools = await ds.getPoolsRaw();
 
-  if (filter.dexAllowlist) pools = pools.filter((p) => filter.dexAllowlist!.includes(p.dex));
+  if (filter.dexAllowlist) {
+    pools = pools.filter((p) => filter.dexAllowlist!.some((d) => p.dex.startsWith(d)));
+  }
   if (filter.createdBefore !== undefined) pools = pools.filter((p) => p.createdAt <= filter.createdBefore!);
 
   // Tag alive/dead from candle recency where candles are available: a pool is

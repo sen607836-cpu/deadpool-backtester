@@ -66,17 +66,18 @@ export class LiveDataSource implements DataSource {
     // Megafilter paginates; cap pages defensively (universe cap is applied
     // later by the universe builder's filters).
     for (let page = 1; page <= 20; page++) {
-      const res = await this.client.megafilterPools({ page, sort: 'created_at_desc' });
+      const res = await this.client.megafilterPools({ page, sort: 'reserve_in_usd_desc' });
       const rows: any[] = res?.data ?? [];
       if (rows.length === 0) break;
       for (const r of rows) {
         const a = r.attributes ?? {};
+        const rel = r.relationships ?? {};
         pools.push({
           address: r.id?.replace('solana_', '') ?? a.address,
           name: a.name ?? '',
-          dex: a.dex_id ?? 'unknown',
-          baseMint: a.base_token_id?.replace('solana_', '') ?? '',
-          quoteMint: a.quote_token_id?.replace('solana_', '') ?? '',
+          dex: rel.dex?.data?.id ?? 'unknown',
+          baseMint: rel.base_token?.data?.id?.replace('solana_', '') ?? '',
+          quoteMint: rel.quote_token?.data?.id?.replace('solana_', '') ?? '',
           createdAt: a.pool_created_at ? Date.parse(a.pool_created_at) / 1000 : 0,
           feeTier: 0.0025, // refined per-DEX in the universe builder defaults
           alive: Number(a.reserve_in_usd ?? 0) > 10_000,
